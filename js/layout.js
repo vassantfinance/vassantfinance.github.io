@@ -74,8 +74,8 @@
      Homepage only: the app opens the other pages in an in-app browser, and ad
      tracking must not run inside the app. No match keys are passed to `init`
      because we don't share visitors' contact details with Reddit. Automatic
-     advanced matching can't be disabled from here, so it has to stay off in
-     Reddit Events Manager or the pixel reads the newsletter form's email.
+     advanced matching is a setting in Reddit Events Manager. It has to stay
+     off there, or the pixel reads the newsletter form's email.
      ======================================== */
   var REDDIT_PIXEL_ID = 'a2_k2dazf0oxrou';
   var isHome = page === 'index' || page === 'index.html';
@@ -88,6 +88,24 @@
     !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id="+REDDIT_PIXEL_ID,t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
     window.rdt('init', REDDIT_PIXEL_ID);
     window.rdt('track', 'PageVisit');
+
+    // Attached here so nothing is tracked unless the pixel was allowed to load.
+    document.addEventListener('click', trackRedditClick);
+    document.addEventListener('va:newsletter-subscribed', function () {
+      window.rdt('track', 'Lead');
+    });
+  }
+
+  // Custom events rather than Reddit's standard SignUp: a click isn't an account.
+  function trackRedditClick(event) {
+    var anchor = event.target.closest && event.target.closest('a[href]');
+    if (!anchor) return;
+
+    var name =
+      anchor.href === SIGN_UP_URL ? 'SignUpClick' :
+      anchor.hostname === 'apps.apple.com' ? 'AppStoreClick' :
+      anchor.hostname === 'play.google.com' ? 'GooglePlayClick' : null;
+    if (name) window.rdt('track', 'Custom', { customEventName: name });
   }
 
   loadRedditPixel();
