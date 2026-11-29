@@ -80,19 +80,27 @@
   var REDDIT_PIXEL_ID = 'a2_k2dazf0oxrou';
   var isHome = page === 'index' || page === 'index.html';
 
+  function adsAllowed() {
+    return readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === 'granted';
+  }
+
+  // Checked on every event: consent can be withdrawn while the page is open.
+  function trackReddit(eventName, metadata) {
+    if (adsAllowed()) window.rdt('track', eventName, metadata);
+  }
+
   function loadRedditPixel() {
-    if (!isHome) return;
-    if (readConsent() !== 'granted' || readCookie(ADS_CONSENT_COOKIE) !== 'granted') return;
+    if (!isHome || !adsAllowed()) return;
 
     // Reddit's loader, as supplied apart from the id variable.
     !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id="+REDDIT_PIXEL_ID,t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
     window.rdt('init', REDDIT_PIXEL_ID);
-    window.rdt('track', 'PageVisit');
+    trackReddit('PageVisit');
 
     // Attached here so nothing is tracked unless the pixel was allowed to load.
     document.addEventListener('click', trackRedditClick);
     document.addEventListener('va:newsletter-subscribed', function () {
-      window.rdt('track', 'Lead');
+      trackReddit('Lead');
     });
   }
 
@@ -105,7 +113,7 @@
       anchor.href === SIGN_UP_URL ? 'SignUpClick' :
       anchor.hostname === 'apps.apple.com' ? 'AppStoreClick' :
       anchor.hostname === 'play.google.com' ? 'GooglePlayClick' : null;
-    if (name) window.rdt('track', 'Custom', { customEventName: name });
+    if (name) trackReddit('Custom', { customEventName: name });
   }
 
   loadRedditPixel();
