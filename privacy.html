@@ -29,7 +29,7 @@
   <main>
     <div class="page-header fade-in">
       <h1><span class="gradient-text">Privacy</span> Policy</h1>
-      <p class="page-desc">Last updated: October 30, 2026</p>
+      <p class="page-desc">Last updated: November 29, 2026</p>
     </div>
 
     <div class="legal-content fade-in">
@@ -46,7 +46,8 @@
       </ul>
 
       <p><strong>Signing In With Apple, Google, or Facebook:</strong> The app offers sign-in through Apple, Google, and Facebook. These providers supply their own software to the app to complete sign-in. If you choose one, that provider receives the fact that you are signing in to Vassant and returns a unique identifier for you, together with the email address and name on file with them, which we store to create or match your account. We do not receive your password with these providers, and we do not use their software for advertising, app-event reporting, or advertising identifiers — those features are disabled in our builds. If you would rather not involve a third party, you can register with an email address and password instead.</p>
-      <p><strong>Website Analytics &amp; Cookies:</strong> Our website uses <strong>Google Analytics</strong> to understand how visitors use our pages. Analytics cookies and any related identifiers are <strong>only set after you accept</strong> via our consent banner; until then, analytics runs in a cookieless, consent-denied state (Google Consent Mode). Your choice is remembered across <code>vassantfinance.com</code> and its subdomains, and you can change it at any time by clearing the <code>va_consent</code> cookie in your browser.</p>
+      <p id="website-cookies"><strong>Website Analytics &amp; Cookies:</strong> Our website uses <strong>Google Analytics</strong> to understand how visitors use our pages. Analytics cookies and any related identifiers are <strong>only set after you accept</strong> via our consent banner; until then, analytics runs in a cookieless, consent-denied state (Google Consent Mode). Your choice is remembered across <code>vassantfinance.com</code> and its subdomains, and you can change it at any time by clearing the <code>va_consent</code> cookie in your browser. Our website does not respond to Do Not Track signals. Analytics and advertising cookies are off unless you accept them.</p>
+      <p><strong>Website Advertising:</strong> Our website's homepage uses the <strong>Reddit Pixel</strong> to measure how our ads on Reddit perform and to show our ads on Reddit to people who have visited our homepage. It loads <strong>only after you accept</strong> via our consent banner. It then sends Reddit the page you visited, whether you subscribed to our newsletter there or clicked a sign-up or app store button, your IP address, browser and device information, an identifier stored in a cookie, and, if you arrived from a Reddit ad, an identifier for that ad click. Reddit may use this information under its own privacy policy, including to personalize advertising. We do not give Reddit your name, email address, phone number, or any financial or account data, and the Reddit Pixel is not used in our app. Your choice is remembered in the <code>va_ads_consent</code> cookie, and clearing the <code>va_consent</code> cookie asks you again.</p>
 
       <p><strong>In-App Product Analytics:</strong> Our mobile app uses <strong>PostHog</strong> to understand which features are used and where the experience can be improved. Events record in-app navigation and feature usage — for example, which tab you opened, which learning lesson you viewed, or which ticker symbol you looked at — together with device and app metadata (device model, operating system, app version, locale, time zone) and your IP address. Once you sign in, these events are associated with a numeric account identifier rather than your name or email address, and activity recorded before you signed in is linked to that identifier.</p>
 
@@ -99,7 +100,7 @@
       <p>When you disconnect a Plaid-linked account or delete your Vassant account, Vassant calls Plaid's <code>/item/remove</code> endpoint to revoke the access token and instruct Plaid to delete the corresponding data on Plaid's side.</p>
 
       <h2 id="7">7. Third-Party Service Providers (Subprocessors)</h2>
-      <p>Vassant uses the following third-party service providers to operate the Platform. Each processes data on our behalf or as part of delivering the service:</p>
+      <p>Vassant uses the following third-party service providers to operate the Platform. Each processes data on our behalf or as part of delivering the service, except where noted:</p>
       <table>
         <thead>
           <tr>
@@ -148,6 +149,11 @@
             <td>Google Analytics</td>
             <td>Website usage analytics (consent-based)</td>
             <td>Anonymized usage/device data; cookies only after consent</td>
+          </tr>
+          <tr>
+            <td>Reddit</td>
+            <td>Website advertising measurement and retargeting (consent-based)</td>
+            <td>Homepage visits, newsletter subscriptions and button clicks on that page, IP address, browser and device information, cookie and ad-click identifiers; only after consent. Reddit also uses this data under its own privacy policy</td>
           </tr>
           <tr>
             <td>PostHog</td>
@@ -201,7 +207,7 @@
           </tr>
         </tbody>
       </table>
-      <p>We do not sell or rent your personal data to any third party for marketing or advertising purposes.</p>
+      <p>We do not sell or rent your personal data to any third party for marketing or advertising purposes. If you accept advertising cookies on our website, the Reddit Pixel shares the website activity described in Section 1 with Reddit for advertising, including showing our ads to people who have visited our homepage. It never includes the data in your Vassant account.</p>
 
       <h2 id="8">8. International Users and Transfers</h2>
       <p>Vassant is based in the United States. If you are located outside the U.S., please note that your information will be processed and stored on U.S. servers. By using the App, you consent to the transfer of your data to the U.S. and the application of U.S. privacy laws, which may differ from those in your jurisdiction.</p>
@@ -219,6 +225,6 @@
     </div>
   </main>
 
-  <script src="js/layout.js?v=13"></script>
+  <script src="js/layout.js?v=14"></script>
 </body>
 </html>

@@ -16,12 +16,20 @@
   var CONSENT_MAX_AGE = 60 * 60 * 24 * 180; // 180 days
   var PARENT_DOMAIN = 'vassantfinance.com';
 
-  function readConsent() {
-    var match = document.cookie.match(/(?:^|;\s*)va_consent=(granted|denied)(?:;|$)/);
+  // The docs site's banner only asks about Google Analytics, and so did this one
+  // before the Reddit Pixel, so a `va_consent` grant alone doesn't cover ads.
+  var ADS_CONSENT_COOKIE = 'va_ads_consent';
+
+  function readCookie(name) {
+    var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=(granted|denied)(?:;|$)'));
     return match ? match[1] : null;
   }
 
-  function writeConsent(value) {
+  function readConsent() {
+    return readCookie(CONSENT_COOKIE);
+  }
+
+  function writeCookie(name, value) {
     // Scope the cookie to the parent domain on real vassantfinance.com hosts so
     // the marketing and docs sites share one decision. On localhost the Domain
     // attribute would be rejected, so omit it in dev.
@@ -29,7 +37,7 @@
     var onProd = host === PARENT_DOMAIN || host.endsWith('.' + PARENT_DOMAIN);
     var domain = onProd ? '; Domain=.' + PARENT_DOMAIN : '';
     var secure = location.protocol === 'https:' ? '; Secure' : '';
-    document.cookie = CONSENT_COOKIE + '=' + value + '; Path=/; Max-Age=' + CONSENT_MAX_AGE + '; SameSite=Lax' + domain + secure;
+    document.cookie = name + '=' + value + '; Path=/; Max-Age=' + CONSENT_MAX_AGE + '; SameSite=Lax' + domain + secure;
   }
 
   function updateGtagConsent(value) {
@@ -60,6 +68,55 @@
   gtagScript.async = true;
   gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.appendChild(gtagScript);
+
+  /* ========================================
+     Reddit Pixel
+     Homepage only: the app opens the other pages in an in-app browser, and ad
+     tracking must not run inside the app. No match keys are passed to `init`
+     because we don't share visitors' contact details with Reddit. Automatic
+     advanced matching is a setting in Reddit Events Manager. It has to stay
+     off there, or the pixel reads the newsletter form's email.
+     ======================================== */
+  var REDDIT_PIXEL_ID = 'a2_k2dazf0oxrou';
+  var isHome = page === 'index' || page === 'index.html';
+
+  function adsAllowed() {
+    return readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === 'granted';
+  }
+
+  // Checked on every event: consent can be withdrawn while the page is open.
+  function trackReddit(eventName, metadata) {
+    if (adsAllowed()) window.rdt('track', eventName, metadata);
+  }
+
+  function loadRedditPixel() {
+    if (!isHome || !adsAllowed()) return;
+
+    // Reddit's loader, as supplied apart from the id variable.
+    !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id="+REDDIT_PIXEL_ID,t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+    window.rdt('init', REDDIT_PIXEL_ID);
+    trackReddit('PageVisit');
+
+    // Attached here so nothing is tracked unless the pixel was allowed to load.
+    document.addEventListener('click', trackRedditClick);
+    document.addEventListener('va:newsletter-subscribed', function () {
+      trackReddit('Lead');
+    });
+  }
+
+  // Custom events rather than Reddit's standard SignUp: a click isn't an account.
+  function trackRedditClick(event) {
+    var anchor = event.target.closest && event.target.closest('a[href]');
+    if (!anchor) return;
+
+    var name =
+      anchor.href === SIGN_UP_URL ? 'SignUpClick' :
+      anchor.hostname === 'apps.apple.com' ? 'AppStoreClick' :
+      anchor.hostname === 'play.google.com' ? 'GooglePlayClick' : null;
+    if (name) trackReddit('Custom', { customEventName: name });
+  }
+
+  loadRedditPixel();
 
   function link(href, label) {
     var cls = page === href ? ' class="active"' : '';
@@ -146,16 +203,18 @@
   document.body.appendChild(footer);
 
   /* --- Consent banner --- */
-  // Show only if no prior decision is stored (on this site or the docs site).
-  if (readConsent() === null) {
+  // Show if no prior decision is stored (on this site or the docs site), or if
+  // analytics was accepted before ads were part of the question. A prior decline
+  // is left alone.
+  if (readConsent() === null || (readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === null)) {
     var banner = document.createElement('div');
     banner.className = 'consent-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Cookie consent');
     banner.innerHTML =
-      '<p class="consent-banner-text">We use Google Analytics to understand how the site is used.<br>' +
-      'No analytics cookies are set until you accept.</p>' +
+      '<p class="consent-banner-text">We use analytics and advertising cookies, and share some site activity with our partners.<br>' +
+      'Cookies stay off until you accept. <a href="privacy.html#website-cookies">See what we share</a></p>' +
       '<div class="consent-banner-actions">' +
         '<button type="button" class="btn-secondary consent-decline">Decline</button>' +
         '<button type="button" class="btn-primary consent-accept">Accept</button>' +
@@ -163,8 +222,10 @@
     document.body.appendChild(banner);
 
     function decide(value) {
-      writeConsent(value);
+      writeCookie(CONSENT_COOKIE, value);
+      writeCookie(ADS_CONSENT_COOKIE, value);
       updateGtagConsent(value);
+      loadRedditPixel();
       banner.remove();
     }
     banner.querySelector('.consent-accept').addEventListener('click', function () { decide('granted'); });

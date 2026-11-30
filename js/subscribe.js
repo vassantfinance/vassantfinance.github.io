@@ -49,6 +49,8 @@
         if (response.ok) {
           form.reset();
           showSent(email);
+          // Carries no email. layout.js listens only if ads were accepted.
+          document.dispatchEvent(new CustomEvent('va:newsletter-subscribed'));
         } else if (response.status === 422) {
           showStatus('That email address doesn’t look right. Check it and try again.');
         } else if (response.status === 429) {
