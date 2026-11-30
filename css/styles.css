@@ -1549,7 +1549,8 @@ h2::before {
 
 /* Exclude gradient bar from legal page h2s */
 .legal-content h2,
-.legal-content h3 {
+.legal-content h3,
+.legal-content p[id] {
   scroll-margin-top: calc(var(--nav-height) + 1.5rem);
 }
 
@@ -2441,6 +2442,11 @@ footer::before { display: none; }
   font-size: 0.85rem;
   line-height: 1.5;
   color: var(--text-secondary);
+}
+
+.consent-banner-text a {
+  color: var(--text-primary);
+  text-decoration: underline;
 }
 
 .consent-banner-actions {

@@ -213,8 +213,8 @@
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Cookie consent');
     banner.innerHTML =
-      '<p class="consent-banner-text">We use Google Analytics to understand how the site is used, and the Reddit Pixel to measure our ads.<br>' +
-      'No analytics or advertising cookies are set until you accept.</p>' +
+      '<p class="consent-banner-text">We use analytics and advertising cookies, and share some site activity with our partners.<br>' +
+      'Cookies stay off until you accept. <a href="privacy.html#website-cookies">See what we share</a></p>' +
       '<div class="consent-banner-actions">' +
         '<button type="button" class="btn-secondary consent-decline">Decline</button>' +
         '<button type="button" class="btn-primary consent-accept">Accept</button>' +
