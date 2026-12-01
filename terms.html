@@ -64,7 +64,8 @@
         <li><strong>Separate Accounts:</strong> Every member of an Organization keeps their own account. Joining does not give the admin or any other member access to it.</li>
         <li><strong>The Admin:</strong> If you create an Organization, you represent that you are authorized to act for it and to invite the people you invite. You may remove a member at any time, and a member may leave at any time.</li>
         <li><strong>Invitations:</strong> You may only invite people who would reasonably expect to hear from you. You may not use invitations to send unsolicited or bulk messages or to impersonate a person or business. We may limit the number of invitations you can send.</li>
-        <li><strong>Deleting an Organization:</strong> If the admin deletes their account, the Organization is deleted with it. Its members keep their own accounts.</li>
+        <li><strong>Paying for Members:</strong> The admin may pay for members' VassantPRO. Each person paid for is charged at the VassantPRO price, by card through Stripe. Someone added partway through a billing period is charged for the rest of it when they are added, and the unused time of someone removed is credited toward the next bill. Someone who already has VassantPRO is not charged for until theirs ends. The plan renews automatically until the admin cancels it. If it ends or is not paid, members lose the VassantPRO it paid for.</li>
+        <li><strong>Deleting an Organization:</strong> If the admin deletes their account, the Organization is deleted with it. If it is paying for members, the plan stops renewing, and the Organization is deleted when the time already paid for runs out. Members keep their own accounts either way.</li>
       </ul>
 
       <h2 id="3">3. User Content &amp; Data Ownership</h2>
@@ -326,7 +327,7 @@
         <li>All personal data, financial frameworks, budgets, investment records, vaults, and Plaid connections will be permanently removed from the production database.</li>
         <li>Plaid's <code>/item/remove</code> endpoint will be called for each connected financial institution to revoke access tokens on Plaid's side.</li>
         <li>Anyone you invited to your account will lose access to it. Changes you made in another person's account will remain there without your name.</li>
-        <li>If you are the admin of an Organization, the Organization will be deleted. Its members keep their own accounts.</li>
+        <li>If you are the admin of an Organization, the Organization will be deleted. If it is paying for members, its plan stops renewing and it is deleted when the time already paid for runs out. Its members keep their own accounts.</li>
         <li>Backup snapshots containing your data will expire within 7 days of deletion.</li>
         <li>Certain anonymized or aggregated data that cannot reasonably be used to identify you may be retained for internal analytical purposes.</li>
         <li>Data may be retained longer where required by law (e.g., tax, legal hold, or fraud investigation).</li>
