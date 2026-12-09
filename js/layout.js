@@ -134,6 +134,11 @@
   var nav = document.createElement('nav');
   nav.innerHTML =
     '<div class="nav-inner">' +
+      // Hidden on desktop. Below 900px it sits left of the logo, so Log in and
+      // Sign up can stay in the header on phones.
+      '<button class="nav-toggle" aria-label="Toggle menu">' +
+        '<span></span><span></span><span></span>' +
+      '</button>' +
       '<a href="/" class="nav-brand">' +
         '<img src="images/logo-full.svg" alt="Vassant" class="nav-logo-full">' +
       '</a>' +
@@ -143,16 +148,10 @@
         ext('https://docs.vassantfinance.com', 'Docs') +
         ext('https://docs.vassantfinance.com/blog', 'Blog') +
         link('contact.html', 'Contact') +
-        // Drawer-only copies of the auth buttons; the header ones are hidden on mobile
-        '<li class="nav-links-cta nav-links-cta--secondary"><a href="' + SIGN_IN_URL + '">Log in</a></li>' +
-        '<li class="nav-links-cta"><a href="' + SIGN_UP_URL + '">Sign up</a></li>' +
       '</ul>' +
       '<div class="nav-actions">' +
         '<a href="' + SIGN_IN_URL + '" class="nav-login">Log in</a>' +
         '<a href="' + SIGN_UP_URL + '" class="nav-signup btn-primary">Sign up</a>' +
-        '<button class="nav-toggle" aria-label="Toggle menu">' +
-          '<span></span><span></span><span></span>' +
-        '</button>' +
       '</div>' +
     '</div>';
 
