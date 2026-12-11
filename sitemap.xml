@@ -6,27 +6,27 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://vassantfinance.com/about.html</loc>
+    <loc>https://vassantfinance.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vassantfinance.com/contact.html</loc>
+    <loc>https://vassantfinance.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vassantfinance.com/delete-account.html</loc>
+    <loc>https://vassantfinance.com/delete-account</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vassantfinance.com/privacy.html</loc>
+    <loc>https://vassantfinance.com/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://vassantfinance.com/terms.html</loc>
+    <loc>https://vassantfinance.com/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

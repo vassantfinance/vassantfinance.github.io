@@ -3,7 +3,7 @@
 # to the address below rather than disclosing it publicly.
 
 Contact: mailto:security@vassantfinance.com
-Contact: https://vassantfinance.com/contact.html
+Contact: https://vassantfinance.com/contact
 Expires: 2027-07-15T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://vassantfinance.com/.well-known/security.txt

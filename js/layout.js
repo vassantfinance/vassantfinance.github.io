@@ -4,7 +4,8 @@
    ======================================== */
 
 (function () {
-  var page = location.pathname.split('/').pop() || 'index';
+  // Old .html links still resolve, so both /about and /about.html are "about".
+  var page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
 
   /* ========================================
      Google Analytics (GA4) + Consent Mode v2
@@ -78,7 +79,7 @@
      off there, or the pixel reads the newsletter form's email.
      ======================================== */
   var REDDIT_PIXEL_ID = 'a2_k2dazf0oxrou';
-  var isHome = page === 'index' || page === 'index.html';
+  var isHome = page === 'index';
 
   function adsAllowed() {
     return readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === 'granted';
@@ -118,8 +119,8 @@
 
   loadRedditPixel();
 
-  function link(href, label) {
-    var cls = page === href ? ' class="active"' : '';
+  function link(href, label, name) {
+    var cls = page === (name || href) ? ' class="active"' : '';
     return '<li><a href="' + href + '"' + cls + '>' + label + '</a></li>';
   }
 
@@ -143,11 +144,11 @@
         '<img src="images/logo-full.svg" alt="Vassant" class="nav-logo-full">' +
       '</a>' +
       '<ul class="nav-links">' +
-        link('index.html', 'Home') +
-        link('about.html', 'About') +
+        link('/', 'Home', 'index') +
+        link('about', 'About') +
         ext('https://docs.vassantfinance.com', 'Docs') +
         ext('https://docs.vassantfinance.com/blog', 'Blog') +
-        link('contact.html', 'Contact') +
+        link('contact', 'Contact') +
       '</ul>' +
       '<div class="nav-actions">' +
         '<a href="' + SIGN_IN_URL + '" class="nav-login">Log in</a>' +
@@ -165,11 +166,11 @@
         '<a href="/" class="footer-logo"><img src="images/logo-full.svg" alt="Vassant" class="nav-logo-full"></a>' +
         '<p class="footer-nav-label">Navigation</p>' +
         '<ul class="footer-nav-links">' +
-          '<li><a href="index.html">Home</a></li>' +
-          '<li><a href="about.html">About</a></li>' +
+          '<li><a href="/">Home</a></li>' +
+          '<li><a href="about">About</a></li>' +
           '<li><a href="https://docs.vassantfinance.com">Docs</a></li>' +
           '<li><a href="https://docs.vassantfinance.com/blog">Blog</a></li>' +
-          '<li><a href="contact.html">Contact</a></li>' +
+          '<li><a href="contact">Contact</a></li>' +
         '</ul>' +
         '<div class="footer-legal">' +
           '<span>&copy; 2026 Vassant Finance, LLC</span>' +
@@ -213,7 +214,7 @@
     banner.setAttribute('aria-label', 'Cookie consent');
     banner.innerHTML =
       '<p class="consent-banner-text">We use analytics and advertising cookies, and share some site activity with our partners.<br>' +
-      'Cookies stay off until you accept. <a href="privacy.html#website-cookies">See what we share</a></p>' +
+      'Cookies stay off until you accept. <a href="privacy#website-cookies">See what we share</a></p>' +
       '<div class="consent-banner-actions">' +
         '<button type="button" class="btn-secondary consent-decline">Decline</button>' +
         '<button type="button" class="btn-primary consent-accept">Accept</button>' +
