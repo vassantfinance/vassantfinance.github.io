@@ -29,7 +29,7 @@
   <main>
     <div class="page-header fade-in">
       <h1><span class="gradient-text">Terms</span> &amp; Conditions</h1>
-      <p class="page-desc">Last updated: October 30, 2026</p>
+      <p class="page-desc">Last updated: November 30, 2026</p>
     </div>
 
     <div class="legal-content fade-in">
@@ -46,6 +46,26 @@
       <p>You are responsible for maintaining the confidentiality of your account login credentials.</p>
       <ul>
         <li>You agree to notify us immediately of any unauthorized use of your account.</li>
+      </ul>
+
+      <h3 id="2-1">2.1 Collaborators</h3>
+      <p>The app lets you invite another person to your account (a "Collaborator"). You choose whether they have view access or edit access. Inviting a Collaborator requires VassantPRO. Being one does not.</p>
+      <ul>
+        <li><strong>What a Collaborator Can Do:</strong> View access lets a Collaborator see everything in your account, including information retrieved from the financial accounts you link. Edit access also lets them change what is in your account. A Collaborator cannot connect, change, or remove your linked financial accounts.</li>
+        <li><strong>Your Responsibility:</strong> You decide whom to invite and what access they have, and you are responsible for what they see and change in your account. Collaborators do not act on behalf of Vassant. Vassant does not verify a Collaborator's identity, licenses, or qualifications, and does not review what they enter. If you invite an advisor, Vassant is not a party to your relationship with them and does not endorse or supervise any advice they give you.</li>
+        <li><strong>Separate Credentials:</strong> Each Collaborator signs in with their own account and credentials. You may not give a Collaborator yours.</li>
+        <li><strong>Ending Access:</strong> You may change or end a Collaborator's access at any time, and a Collaborator may leave at any time. Changes they made remain in your account. If your account no longer has VassantPRO, access is paused until it does.</li>
+        <li><strong>If You Are a Collaborator:</strong> The account and everything in it belong to its owner. You may use what you see there only as the owner allows, and your access ends when the owner ends it or deletes their account.</li>
+      </ul>
+
+      <h3 id="2-2">2.2 Organizations</h3>
+      <p>The app lets you create an organization for a business or other group (an "Organization") and invite people to join it. The person who creates an Organization is its admin.</p>
+      <ul>
+        <li><strong>Separate Accounts:</strong> Every member of an Organization keeps their own account. Joining does not give the admin or any other member access to it.</li>
+        <li><strong>The Admin:</strong> If you create an Organization, you represent that you are authorized to act for it and to invite the people you invite. You may remove a member at any time, and a member may leave at any time.</li>
+        <li><strong>Invitations:</strong> You may only invite people who would reasonably expect to hear from you. You may not use invitations to send unsolicited or bulk messages or to impersonate a person or business. We may limit the number of invitations you can send.</li>
+        <li><strong>Paying for Members:</strong> The admin may pay for members' VassantPRO. Each person paid for is charged at the VassantPRO price, by card through Stripe. Someone added partway through a billing period is charged for the rest of it when they are added, and the unused time of someone removed is credited toward the next bill. Someone who already has VassantPRO is not charged for until theirs ends. The plan renews automatically until the admin cancels it. If it ends or is not paid, members lose the VassantPRO it paid for.</li>
+        <li><strong>Deleting an Organization:</strong> If the admin deletes their account, the Organization is deleted with it. If it is paying for members, the plan stops renewing, and the Organization is deleted when the time already paid for runs out. Members keep their own accounts either way.</li>
       </ul>
 
       <h2 id="3">3. User Content &amp; Data Ownership</h2>
@@ -72,12 +92,12 @@
       <ul>
         <li><strong>Data Scraping:</strong> Using automated systems or software to extract data from the platform for commercial use.</li>
         <li><strong>Reverse Engineering:</strong> Attempting to derive the source code or underlying algorithms of Vassant.</li>
-        <li><strong>Account Sharing:</strong> Credentials are for individual use only. Shared accounts are subject to immediate termination.</li>
+        <li><strong>Account Sharing:</strong> Credentials are for individual use only. Accounts whose credentials are shared are subject to immediate termination. Inviting a Collaborator as described in Section 2.1 is not account sharing.</li>
       </ul>
 
       <h2 id="7">7. Proprietary Data and Intellectual Property</h2>
       <p>All aspects of the Platform—including software, designs, text, graphics, interfaces, algorithms, and data presentations—as well as our specific educational and analytical output, such as lessons, case studies, proprietary analytical methods, research templates, financial models, scoring systems, capital allocation frameworks, and structured research processes (collectively, the "Platform Content"), are the exclusive intellectual property of the Company or its licensors. Platform Content is protected by applicable copyright, trademark, and proprietary rights laws.</p>
-      <p>Subject to your compliance with these Terms, the Company grants you a limited, non-exclusive, non-transferable, non-sublicensable license to access and use the Platform solely for your personal, non-commercial use. Except as expressly permitted in these Terms, you may not copy, reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, transmit, scrape, extract, reverse engineer, or otherwise exploit any portion of the Platform or Platform Content for commercial or non-commercial purposes without the Company's prior written consent.</p>
+      <p>Subject to your compliance with these Terms, the Company grants you a limited, non-exclusive, non-transferable, non-sublicensable license to access and use the Platform solely for your personal, non-commercial use. Inviting a Collaborator, acting as one, and creating or joining an Organization as described in Section 2 are permitted under this license. Except as expressly permitted in these Terms, you may not copy, reproduce, distribute, modify, create derivative works of, publicly display, publicly perform, republish, transmit, scrape, extract, reverse engineer, or otherwise exploit any portion of the Platform or Platform Content for commercial or non-commercial purposes without the Company's prior written consent.</p>
       <p>Any unauthorized use of the Platform or Platform Content may violate intellectual property laws and these Terms, and may result in termination of your access to the Platform and potential legal action.</p>
 
       <h2 id="8">8. No Investment, Tax, or Legal Advice</h2>
@@ -306,6 +326,8 @@
       <ul>
         <li>All personal data, financial frameworks, budgets, investment records, vaults, and Plaid connections will be permanently removed from the production database.</li>
         <li>Plaid's <code>/item/remove</code> endpoint will be called for each connected financial institution to revoke access tokens on Plaid's side.</li>
+        <li>Anyone you invited to your account will lose access to it. Changes you made in another person's account will remain there without your name.</li>
+        <li>If you are the admin of an Organization, the Organization will be deleted. If it is paying for members, its plan stops renewing and it is deleted when the time already paid for runs out. Its members keep their own accounts.</li>
         <li>Backup snapshots containing your data will expire within 7 days of deletion.</li>
         <li>Certain anonymized or aggregated data that cannot reasonably be used to identify you may be retained for internal analytical purposes.</li>
         <li>Data may be retained longer where required by law (e.g., tax, legal hold, or fraud investigation).</li>
