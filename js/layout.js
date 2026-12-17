@@ -46,14 +46,10 @@
     document.cookie = name + '=' + value + '; Path=/; Max-Age=' + CONSENT_MAX_AGE + '; SameSite=Lax' + domain + secure;
   }
 
+  // Analytics only. We don't run Google ads, so Google's ad consent stays denied
+  // for everyone and Google can't use visitors' data for its own ad targeting.
   function updateGtagConsent(value) {
-    var ads = gpc ? 'denied' : value;
-    gtag('consent', 'update', {
-      ad_storage: ads,
-      ad_user_data: ads,
-      ad_personalization: ads,
-      analytics_storage: value,
-    });
+    gtag('consent', 'update', { analytics_storage: value });
   }
 
   // Bootstrap gtag with a consent default BEFORE loading gtag.js. Analytics
