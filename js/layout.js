@@ -21,6 +21,11 @@
   // before the Reddit Pixel, so a `va_consent` grant alone doesn't cover ads.
   var ADS_CONSENT_COOKIE = 'va_ads_consent';
 
+  // Global Privacy Control is a valid opt-out of sharing for ads under California
+  // law, so a browser that sends it never gets ads, whatever the cookies say. The
+  // banner still asks about analytics.
+  var gpc = navigator.globalPrivacyControl === true;
+
   function readCookie(name) {
     var match = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=(granted|denied)(?:;|$)'));
     return match ? match[1] : null;
@@ -42,10 +47,11 @@
   }
 
   function updateGtagConsent(value) {
+    var ads = gpc ? 'denied' : value;
     gtag('consent', 'update', {
-      ad_storage: value,
-      ad_user_data: value,
-      ad_personalization: value,
+      ad_storage: ads,
+      ad_user_data: ads,
+      ad_personalization: ads,
       analytics_storage: value,
     });
   }
@@ -82,7 +88,7 @@
   var isHome = page === 'index';
 
   function adsAllowed() {
-    return readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === 'granted';
+    return !gpc && readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === 'granted';
   }
 
   // Checked on every event: consent can be withdrawn while the page is open.
@@ -205,16 +211,21 @@
   /* --- Consent banner --- */
   // Show if no prior decision is stored (on this site or the docs site), or if
   // analytics was accepted before ads were part of the question. A prior decline
-  // is left alone.
-  if (readConsent() === null || (readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === null)) {
+  // is left alone, and with GPC on there's no ads question to ask.
+  var askAboutAds = !gpc && readConsent() === 'granted' && readCookie(ADS_CONSENT_COOKIE) === null;
+  if (readConsent() === null || askAboutAds) {
     var banner = document.createElement('div');
     banner.className = 'consent-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', 'Cookie consent');
+    var bannerText = gpc
+      ? 'We use analytics cookies to see how people use our site. They stay off until you accept.<br>' +
+        'Your browser has Global Privacy Control on, so advertising stays off. '
+      : 'We use analytics and advertising cookies, and share some site activity with our partners.<br>' +
+        'Cookies stay off until you accept. ';
     banner.innerHTML =
-      '<p class="consent-banner-text">We use analytics and advertising cookies, and share some site activity with our partners.<br>' +
-      'Cookies stay off until you accept. <a href="privacy#website-cookies">See what we share</a></p>' +
+      '<p class="consent-banner-text">' + bannerText + '<a href="privacy#website-cookies">See what we share</a></p>' +
       '<div class="consent-banner-actions">' +
         '<button type="button" class="btn-secondary consent-decline">Decline</button>' +
         '<button type="button" class="btn-primary consent-accept">Accept</button>' +
@@ -223,7 +234,9 @@
 
     function decide(value) {
       writeCookie(CONSENT_COOKIE, value);
-      writeCookie(ADS_CONSENT_COOKIE, value);
+      // Left unset under GPC: the ads question was never asked, so it comes up
+      // if the visitor turns GPC off later.
+      if (!gpc) writeCookie(ADS_CONSENT_COOKIE, value);
       updateGtagConsent(value);
       loadRedditPixel();
       banner.remove();
