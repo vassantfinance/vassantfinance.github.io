@@ -114,6 +114,7 @@
 
     var name =
       anchor.href === SIGN_UP_URL ? 'SignUpClick' :
+      anchor.href === DEMO_URL ? 'DemoClick' :
       anchor.hostname === 'apps.apple.com' ? 'AppStoreClick' :
       anchor.hostname === 'play.google.com' ? 'GooglePlayClick' : null;
     if (name) trackReddit('Custom', { customEventName: name });
@@ -133,6 +134,10 @@
   /* --- Nav --- */
   var SIGN_IN_URL = 'https://app.vassantfinance.com/sign-in';
   var SIGN_UP_URL = 'https://app.vassantfinance.com/sign-up';
+  // Opens straight into a two-hour sample account, no form first. nofollow so
+  // crawlers don't start demos of their own.
+  var DEMO_URL = 'https://app.vassantfinance.com/demo';
+  var demoIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>';
 
   var nav = document.createElement('nav');
   nav.innerHTML =
@@ -151,8 +156,12 @@
         ext('https://docs.vassantfinance.com', 'Docs') +
         ext('https://docs.vassantfinance.com/blog', 'Blog') +
         link('contact', 'Contact') +
+        // Phones have no room for it beside Log in and Sign up, so there it
+        // moves in here. Hidden wherever the header shows it.
+        '<li class="nav-demo-item"><a href="' + DEMO_URL + '" rel="nofollow">Try the demo</a></li>' +
       '</ul>' +
       '<div class="nav-actions">' +
+        '<a href="' + DEMO_URL + '" class="nav-demo" rel="nofollow">' + demoIcon + 'Try the demo</a>' +
         '<a href="' + SIGN_IN_URL + '" class="nav-login">Log in</a>' +
         '<a href="' + SIGN_UP_URL + '" class="nav-signup btn-primary">Sign up</a>' +
       '</div>' +
