@@ -2162,6 +2162,18 @@ footer::before { display: none; }
     display: block;
   }
 
+  .nav-links .nav-demo-item a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .nav-links .nav-demo-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--vassant-pink);
+  }
+
   .nav-links li:has(+ .nav-demo-item) {
     border-bottom: 1px solid var(--border);
   }

@@ -158,7 +158,7 @@
         link('contact', 'Contact') +
         // Phones have no room for it beside Log in and Sign up, so there it
         // moves in here. Hidden wherever the header shows it.
-        '<li class="nav-demo-item"><a href="' + DEMO_URL + '" rel="nofollow">Try the demo</a></li>' +
+        '<li class="nav-demo-item"><a href="' + DEMO_URL + '" rel="nofollow">' + demoIcon + 'Try the demo</a></li>' +
       '</ul>' +
       '<div class="nav-actions">' +
         '<a href="' + DEMO_URL + '" class="nav-demo" rel="nofollow">' + demoIcon + 'Try the demo</a>' +
